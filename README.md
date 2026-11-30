@@ -1,20 +1,20 @@
-# KBTNet-for-Urban-Visual-Pollution-Classification
+# Deep Learning for Urban Visual Pollution Classification
 
 
 > 官方PyTorch实现 | 论文处于投刊阶段，标题：《A Novel Deep Learning Framework for Urban Visual Pollution Classification in Urban Governance》  
 
 
-> 提出KBTNet模型，基于PyTorch框架实现三类城市视觉污染（垃圾堆积、道路坑洼、破损广告牌）的高精度识别，助力城市治理中的智能化巡检与精细化视觉污染管理。  
+> 提出改进模型，基于PyTorch框架实现三类城市视觉污染（垃圾堆积、道路坑洼、破损广告牌）的高精度识别，助力城市治理中的智能化巡检与精细化视觉污染管理。  
 
 
 ## 1. 研究背景与模型定位  
 
 城市视觉污染是城市治理的重要问题，垃圾堆积、道路坑洼、破损广告牌等问题影响市容并带来安全隐患，传统人工巡检效率低、覆盖有限。现有深度学习方法多针对单一污染类型，且模型参数量大，在光照变化、遮挡和复杂建筑背景下鲁棒性不足，难以部署到巡检车、无人机等边缘设备。  
 
-本文提出**KBTNet**，通过KAN的非线性函数逼近与BiFormer双向动态稀疏注意力，解决城市视觉污染“多类别区分难、复杂背景干扰大”的问题。模型基于PyTorch框架实现，采用简化Vision Transformer架构，集成KAN与BiFormer，实现多尺度特征高效建模，在三类城市视觉污染数据集上取得93.1%总体识别准确率，为城市治理智能化巡检提供高效方案。  
+本文提出**Improved ViT+KAN+BiFormer**，通过KAN的非线性函数逼近与BiFormer双向动态稀疏注意力，解决城市视觉污染“多类别区分难、复杂背景干扰大”的问题。模型基于PyTorch框架实现，采用简化Vision Transformer架构，集成KAN与BiFormer，实现多尺度特征高效建模，在三类城市视觉污染数据集上取得93.1%总体识别准确率，为城市治理智能化巡检提供高效方案。  
 
 
-## 2. KBTNet核心创新点  
+## 2. 核心创新点  
 
  
 1.**双重模块协同机制**：
@@ -64,8 +64,8 @@ datasets/
 
 ```bash  
 # 1. 创建并激活虚拟环境  
-conda create -n KBTNet-torch python=3.9
-conda activate KBTNet-torch  
+conda create -n VKB-torch python=3.9
+conda activate VKB-torch  
 
 # 2. 安装PyTorch（支持GPU/CPU，示例为CPU版本）  
 pip install torch==2.8.0+cpu torchvision==0.23.0+cpu
@@ -147,7 +147,7 @@ python predict.py\
 ```  
 KBTNet/
 ├── datasets/                    # 三类城市视觉污染数据集
-├── vit_model.py                 # KBTNet 整体模型实现（ViT + KAN + BiFormer）
+├── vit_model.py                 # 整体模型实现（ViT + KAN + BiFormer）
 ├── ViT_base_model.py            # 原始 ViT 模型参考实现
 ├── biformer.py                  # BiFormer 注意力机制实现
 ├── kan.py                       # KAN（Kolmogorov-Arnold 网络）实现
@@ -176,7 +176,7 @@ KBTNet/
 论文处于投刊阶段，正式发表后将更新BibTeX引用格式，当前可临时引用：  
 
 ```bibtex  
-@article{KBTNet_Urban_Visual_Pollution,  
+@article{Improved ViT+KAN+BiFormer_Urban_Visual_Pollution,  
 title={A Novel Deep Learning Framework for Urban Visual Pollution Classification in Urban Governance},  
   author={[作者姓名，待发表时补充]},  
   journal={[期刊名称，待录用后补充]},  
